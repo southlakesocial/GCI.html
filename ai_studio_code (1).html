@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 Strategy Board</title>
+    <style>
+        :root {
+            /* Apple System Colors */
+            --bg-color: #F5F5F7; /* Light gray background */
+            --card-bg: #FFFFFF;
+            --text-primary: #1D1D1F; /* Almost black */
+            --text-secondary: #86868B; /* Apple gray */
+            --accent-blue: #007AFF;
+            --accent-green: #34C759;
+            --accent-orange: #FF9500;
+            --border-light: #D2D2D7;
+            --focus-ring: rgba(0, 122, 255, 0.3);
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            --hero-bg: #1D1D1F; /* Dark mode card */
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+        }
+
+        .app-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 10px 0;
+            color: var(--text-primary);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Main Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* Panels (Cards) */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+            transition: transform 0.2s ease;
+        }
+
+        .card-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Inputs Styling */
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            background-color: #F2F2F7; /* Subtle input background */
+            border: 1px solid transparent;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            background-color: #FFFFFF;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        /* Section dividers in input column */
+        .divider-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 25px 0 15px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        /* Hero Output (The 'Mac Pro' dark card) */
+        .hero-card {
+            background: var(--hero-bg);
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-value {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #fff;
+            margin: 0;
+            background: -webkit-linear-gradient(#fff, #a5a5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Strategy Grid (Widgets) */
+        .strategy-widgets {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .widget {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .widget-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-seller { background-color: var(--accent-orange); }
+        .dot-buyer { background-color: var(--accent-blue); }
+
+        /* Data Rows inside Widgets */
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #F5F5F7;
+        }
+        .data-row:last-child { border-bottom: none; }
+
+        .data-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .data-val {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Highlight Box (Green Pill) */
+        .highlight-pill {
+            background-color: rgba(52, 199, 89, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-top: auto; /* Push to bottom */
+        }
+
+        .pill-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .pill-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .pill-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .strategy-widgets {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 2rem; }
+            .hero-value { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>Strategy Board</h1>
+        <div class="subtitle">2025 Business Plan & GCI Calculator</div>
+    </header>
+
+    <div class="dashboard-grid">
+        
+        <!-- LEFT PANEL: SETTINGS -->
+        <div class="settings-panel">
+            <div class="card">
+                <div class="card-title">Financial Goals</div>
+                
+                <div class="input-group">
+                    <label>Desired Net Profit ($)</label>
+                    <input type="number" id="netProfit" value="120000">
+                </div>
+                
+                <div class="input-group">
+                    <label>Estimated Taxes (%)</label>
+                    <input type="number" id="taxRate" value="10.0" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label>Royalty Cap + Cost of Sales ($)</label>
+                    <input type="number" id="costOfSales" value="3000">
+                </div>
+                
+                <div class="input-group">
+                    <label>Company Dollar Cap ($)</label>
+                    <input type="number" id="companyCap" value="12000">
+                </div>
+                
+                <div class="input-group">
+                    <label>Monthly Expenses ($)</label>
+                    <input type="number" id="monthlyOps" value="25">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Conversion Metrics</div>
+
+                <div class="divider-title">Sellers</div>
+                <div class="input-group">
+                    <label>Avg. Commission (%)</label>
+                    <input type="number" id="sellerComm" value="2.5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Avg. Sales Price ($)</label>
+                    <input type="number" id="sellerPrice" value="290000">
+                </div>
+                <div class="input-group">
+                    <label>Listings Taken to Sold (%)</label>
+                    <input type="number" id="sellerSoldConv" value="90">
+                </div>
+                <div class="input-group">
+                    <label>Appt to Listing Taken (%)</label>
+                    <input type="number" id="sellerApptConv" value="75">
+                </div>
+
+                <div class="divider-title">Buyers</div>
+                <div class="input-group">
+                    <label>Avg. Commission (%)</label>
+                    <input type="number" id="buyerComm" value="2.5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Avg. Sales Price ($)</label>
+                    <input type="number" id="buyerPrice" value="290000">
+                </div>
+                <div class="input-group">
+                    <label>Agreements to Sold (%)</label>
+                    <input type="number" id="buyerSoldConv" value="90">
+                </div>
+                <div class="input-group">
+                    <label>Appt to Agreement (%)</label>
+                    <input type="number" id="buyerApptConv" value="75">
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: RESULTS -->
+        <div class="results-panel">
+            
+            <!-- Hero Output -->
+            <div class="hero-card">
+                <div class="hero-label">Total GCI Goal</div>
+                <div class="hero-value" id="outTotalGCI">$0</div>
+                <div class="hero-sub">Gross Closed Income Required</div>
+            </div>
+
+            <!-- Strategy Widgets -->
+            <div class="strategy-widgets">
+                
+                <!-- Seller Widget -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <span class="dot dot-seller"></span> Sellers (50%)
+                    </div>
+                    
+                    <div class="data-row">
+                        <span class="data-label">GCI Goal</span>
+                        <span class="data-val" id="outSellerGCI">$0</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Required Volume</span>
+                        <span class="data-val" id="outSellerVol">$0</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Units Sold</span>
+                        <span class="data-val" id="outSellerUnits">0</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Listings Needed</span>
+                        <span class="data-val" id="outSellerListings">0</span>
+                    </div>
+
+                    <div class="highlight-pill">
+                        <span class="pill-label">Weekly Appts</span>
+                        <div class="pill-value" id="outSellerApptsWk">0</div>
+                        <div class="pill-sub"><span id="outSellerApptsMo">0</span> / month</div>
+                    </div>
+                    <div style="text-align: center; font-size: 0.8rem; color: #aaa; margin-top:5px;">
+                        <span id="outSellerApptsTotal">0</span> total per year
+                    </div>
+                </div>
+
+                <!-- Buyer Widget -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <span class="dot dot-buyer"></span> Buyers (50%)
+                    </div>
+
+                    <div class="data-row">
+                        <span class="data-label">GCI Goal</span>
+                        <span class="data-val" id="outBuyerGCI">$0</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Required Volume</span>
+                        <span class="data-val" id="outBuyerVol">$0</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Units Sold</span>
+                        <span class="data-val" id="outBuyerUnits">0</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Agreements Needed</span>
+                        <span class="data-val" id="outBuyerAgreements">0</span>
+                    </div>
+
+                    <div class="highlight-pill">
+                        <span class="pill-label">Weekly Appts</span>
+                        <div class="pill-value" id="outBuyerApptsWk">0</div>
+                        <div class="pill-sub"><span id="outBuyerApptsMo">0</span> / month</div>
+                    </div>
+                     <div style="text-align: center; font-size: 0.8rem; color: #aaa; margin-top:5px;">
+                        <span id="outBuyerApptsTotal">0</span> total per year
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Logic remains unchanged, only formatting updates
+    const formatCurrency = (num) => {
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(num);
+    };
+    const formatNumber = (num) => {
+        return new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(num);
+    };
+
+    function calculate() {
+        const netProfit = parseFloat(document.getElementById('netProfit').value) || 0;
+        const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
+        const costOfSales = parseFloat(document.getElementById('costOfSales').value) || 0;
+        const companyCap = parseFloat(document.getElementById('companyCap').value) || 0;
+        const monthlyOps = parseFloat(document.getElementById('monthlyOps').value) || 0;
+
+        const annualOps = monthlyOps * 12;
+        let taxAmount = 0;
+        if(taxRate < 100) {
+            const preTaxNeeded = netProfit / (1 - (taxRate / 100));
+            taxAmount = preTaxNeeded - netProfit;
+        }
+
+        const totalGCI = netProfit + taxAmount + costOfSales + companyCap + annualOps;
+        const sellerGCI = totalGCI * 0.5;
+        const buyerGCI = totalGCI * 0.5;
+
+        const sellerComm = parseFloat(document.getElementById('sellerComm').value) / 100 || 0;
+        const sellerPrice = parseFloat(document.getElementById('sellerPrice').value) || 0;
+        const sellerSoldConv = parseFloat(document.getElementById('sellerSoldConv').value) / 100 || 0;
+        const sellerApptConv = parseFloat(document.getElementById('sellerApptConv').value) / 100 || 0;
+
+        const sellerVol = sellerComm > 0 ? sellerGCI / sellerComm : 0;
+        const sellerUnits = sellerPrice > 0 ? sellerVol / sellerPrice : 0;
+        const sellerListings = sellerSoldConv > 0 ? sellerUnits / sellerSoldConv : 0;
+        const sellerApptsTotal = sellerApptConv > 0 ? sellerListings / sellerApptConv : 0;
+
+        const buyerComm = parseFloat(document.getElementById('buyerComm').value) / 100 || 0;
+        const buyerPrice = parseFloat(document.getElementById('buyerPrice').value) || 0;
+        const buyerSoldConv = parseFloat(document.getElementById('buyerSoldConv').value) / 100 || 0;
+        const buyerApptConv = parseFloat(document.getElementById('buyerApptConv').value) / 100 || 0;
+
+        const buyerVol = buyerComm > 0 ? buyerGCI / buyerComm : 0;
+        const buyerUnits = buyerPrice > 0 ? buyerVol / buyerPrice : 0;
+        const buyerAgreements = buyerSoldConv > 0 ? buyerUnits / buyerSoldConv : 0;
+        const buyerApptsTotal = buyerApptConv > 0 ? buyerAgreements / buyerApptConv : 0;
+
+        // Update DOM
+        document.getElementById('outTotalGCI').innerText = formatCurrency(totalGCI);
+
+        document.getElementById('outSellerGCI').innerText = formatCurrency(sellerGCI);
+        document.getElementById('outSellerVol').innerText = formatCurrency(sellerVol);
+        document.getElementById('outSellerUnits').innerText = formatNumber(sellerUnits);
+        document.getElementById('outSellerListings').innerText = formatNumber(sellerListings);
+        document.getElementById('outSellerApptsTotal').innerText = formatNumber(sellerApptsTotal);
+        document.getElementById('outSellerApptsMo').innerText = formatNumber(sellerApptsTotal / 12);
+        document.getElementById('outSellerApptsWk').innerText = formatNumber(sellerApptsTotal / 52);
+
+        document.getElementById('outBuyerGCI').innerText = formatCurrency(buyerGCI);
+        document.getElementById('outBuyerVol').innerText = formatCurrency(buyerVol);
+        document.getElementById('outBuyerUnits').innerText = formatNumber(buyerUnits);
+        document.getElementById('outBuyerAgreements').innerText = formatNumber(buyerAgreements);
+        document.getElementById('outBuyerApptsTotal').innerText = formatNumber(buyerApptsTotal);
+        document.getElementById('outBuyerApptsMo').innerText = formatNumber(buyerApptsTotal / 12);
+        document.getElementById('outBuyerApptsWk').innerText = formatNumber(buyerApptsTotal / 52);
+    }
+
+    const inputs = document.querySelectorAll('input[type="number"]');
+    inputs.forEach(input => {
+        input.addEventListener('input', calculate);
+    });
+
+    calculate();
+</script>
+
+</body>
+</html>
